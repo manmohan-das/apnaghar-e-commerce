@@ -1,0 +1,81 @@
+<?php
+include "config.php";
+
+?>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | ApnaGhar</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+
+    <?php
+    include "header.php";
+    ?>
+    <div class="p-10">
+
+        <h1 class="text-3xl font-bold text-amber-500 font-[sans]">Latest Collection</h1>
+        <hr class="w-[220px] border-b-2 mb-7 border-orange-700">
+        <!-- Card holder -->
+        <div class="grid grid-cols-4 gap-10">
+
+            <?php
+            $searchKeyword = $_GET['searchKeyword'];
+            $callingProducts = mysqli_query($connect, "SELECT * FROM products WHERE name LIKE '%$searchKeyword%' AND status = 1 ");
+            while ($products = mysqli_fetch_array($callingProducts)):
+            ?>
+                <!-- Cards -->
+                <div class="flex flex-col bg--100 shadow-sm p-2 rounded-lg hover:scale-103 hover:shadow-lg z-10 gap-1 relative">
+                    <a href="product_details.php?product_id=<?= $products['id'];?>" >
+                        <img src="images/<?= $products['image']; ?>" alt="" class="rounded-t-md cover h-[270px] hover:scale-102">
+                    </a>                    
+                    <a href="login.php" class="absolute top-4 right-4">
+                            <svg width="28" height="28" viewBox="0 0 22 20.455">
+                                <g transform="translate(0 -5.713)">
+                                    <path d="M21.964,7.925c-.321-3.535-2.823-6.1-5.954-6.1a5.918,5.918,0,0,0-5.07,2.922A5.7,5.7,0,0,0,
+                                        5.99,1.826C2.86,1.826.358,4.39.037,7.925a6.289,6.289,0,0,0,.187,2.318A9.942,9.942,0,0,0,3.27,
+                                        15.326l7.665,6.955,7.8-6.955a9.943,9.943,0,0,0,3.046-5.083,6.3,6.3,0,0,0,.187-2.317Zm-1.011,
+                                        2.124A9.092,9.092,0,0,1,18.164,14.7l-7.225,6.446L3.839,14.7a9.1,9.1,0,0,1-2.791-4.65A5.5,5.5,0,0,1,
+                                        .872,8.06l.006-.043C1.153,4.92,3.3,2.672,5.99,2.672a4.96,4.96,0,0,1,4.557,3.18l.39.924.39-.924A5.112,
+                                        5.112,0,0,1,16.01,2.673c2.687,0,4.837,2.248,5.118,5.385A5.489,5.489,0,0,1,20.953,10.049Z" transform="translate(0 3.887)" fill="white"></path>
+                                </g>
+                            </svg>
+                    </a>
+                    <span class="flex flex-col h-[60px] mb-4">
+                        <h1 class="text-md"><?= $products['name']; ?></h1>
+                        <h1 class="text-[10px] text-slate-400">{<?= $products['color']; ?>} {<?= $products['material']; ?>}</h1>
+                    </span>
+                    <div class="flex gap-4 items-center justify-between">
+                        <span class="flex gap-2 items-end">
+                            <h1 class="text-xl font-semibold">₹<?= $products['discount_price']; ?></h1>
+                            <h3 class="line-through text-md text-slate-400">₹<?= $products['price']; ?></h3>
+                        </span>
+                        <span class="flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                fill="currentColor"
+                                viewBox="0 0 24 24"
+                                stroke-width="1.5"
+                                stroke="currentColor"
+                                class="size-5 text-green-600">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                            </svg>
+                            <p class="text-green-500">10%</p>
+                        </span>
+                    </div>
+                    <a href="login.php" class="bg-orange-500 py-1 rounded-lg text-white font-semibold text-center mt-2">Add to cart</a>
+                </div>
+            <?php endwhile; ?>
+
+        </div>
+    </div>
+
+
+    <?php include "footer.php"; ?>
+</body>
+
+</html>
